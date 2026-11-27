@@ -39,7 +39,7 @@ namespace SistemaEscolar
 
         public static bool AdicionarProfessorCompleto(string nome, string diciplina, int idade, double salario, string email, int cargaHorariaSemanal, List<Professor> professor)
         {
-            if (nome != " " && salario != 0 && diciplina == " " && idade != 0)
+            if (!string.IsNullOrWhiteSpace(nome) && salario > 0 && !string.IsNullOrWhiteSpace(diciplina) && idade > 0)
             {
                 if (email != null && cargaHorariaSemanal > 0)
                 {
