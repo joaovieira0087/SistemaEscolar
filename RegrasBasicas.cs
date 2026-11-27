@@ -28,6 +28,11 @@ namespace SistemaEscolar
             {
                 contador = 1;
             }
+
+            //public DateTime Registro(DateTime registro)
+            //{
+
+            //}
         }
     }
 }

@@ -15,6 +15,9 @@ namespace SistemaEscolar
             List<Professor> listaProfessor = new List<Professor>();
             RegrasBasicas regrasBasicas = new RegrasBasicas();
             int op = 0;
+            bool ProfessorAdicionado = false;
+            int CargaHorariaSemanal = 0;
+            string Email = null;
 
             while (op != 5)
             {
@@ -53,21 +56,24 @@ namespace SistemaEscolar
                         if (sn == "S")
                         {
                             Console.Write("Email: ");
-                            string Email = Console.ReadLine();
+                            Email = Console.ReadLine();
                             Console.WriteLine(regrasBasicas.Espacamento());
                             Console.Write("Carga Horaria Semanal: ");
-                            int CargaHorariaSemanal = int.Parse(Console.ReadLine());
+                            CargaHorariaSemanal = int.Parse(Console.ReadLine());
                             Console.WriteLine(regrasBasicas.Espacamento());
-                            Professor novoProfessor = new Professor(Nome, Diciplina, Idade, Salario, Email, CargaHorariaSemanal);
-                            listaProfessor.Add(novoProfessor);
+
+                        }
+
+                        ProfessorAdicionado = Professor.AdicionarProfessorCompleto(Nome, Diciplina, Idade, Salario, Email, CargaHorariaSemanal);
+                        if (ProfessorAdicionado)
+                        {
+                            Console.WriteLine("Professor adicionado com sucesso!");
                             Console.WriteLine();
                         }
                         else
                         {
-                            Professor novoProfessor = new Professor(Nome, Diciplina, Idade, Salario);
-                            listaProfessor.Add(novoProfessor);
+                            Console.WriteLine("erro ao adicionar o professor");
                             Console.WriteLine();
-                            Console.Clear();
                         }
                         break;
 

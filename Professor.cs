@@ -5,6 +5,7 @@ using System.Globalization;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using static System.Net.Mime.MediaTypeNames;
 
 namespace SistemaEscolar
 {
@@ -34,6 +35,26 @@ namespace SistemaEscolar
             Diciplina = diciplina;
             Idade = idade;
             Salario = salario;
+        }
+
+        public static bool AdicionarProfessorCompleto(string nome, string diciplina, int idade, double salario, string email, int cargaHorariaSemanal)
+        {
+            List<Professor> listaProfessor = new List<Professor>();
+            if (email != null && cargaHorariaSemanal > 0) 
+            {
+                Professor novoProfessor = new Professor(nome, diciplina, idade, salario, email, cargaHorariaSemanal);
+                listaProfessor.Add(novoProfessor);
+
+                return true;
+            }
+
+            else
+            {
+                Professor novoProfessor = new Professor(nome, diciplina, idade, salario);
+                listaProfessor.Add(novoProfessor);
+
+                return true;
+            }
         }
 
         public static bool ExcluirProfessor(List<Professor> professor, int op)
