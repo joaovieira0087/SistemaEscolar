@@ -17,7 +17,10 @@ namespace SistemaEscolar
             int op = 0;
             bool ProfessorAdicionado = false;
             int CargaHorariaSemanal = 0;
+            int Idade = 0;
+            double Salario = 0.0;
             string Email = null;
+
 
             while (op != 5)
             {
@@ -43,10 +46,10 @@ namespace SistemaEscolar
                         string Diciplina = Console.ReadLine();
                         Console.WriteLine(regrasBasicas.Espacamento());
                         Console.Write("Idade: ");
-                        int Idade = int.Parse(Console.ReadLine());
+                        Idade = int.Parse(Console.ReadLine());
                         Console.WriteLine(regrasBasicas.Espacamento());
                         Console.Write("Salario: ");
-                        double Salario = double.Parse(Console.ReadLine(), CultureInfo.InvariantCulture);
+                        Salario = double.Parse(Console.ReadLine(), CultureInfo.InvariantCulture);
                         Console.WriteLine(regrasBasicas.Espacamento());
                         Console.WriteLine("Você prencheu as informações obrigatorias");
                         Console.WriteLine("Deseja inserir as opcionais (s/n)");
@@ -64,15 +67,17 @@ namespace SistemaEscolar
 
                         }
 
-                        ProfessorAdicionado = Professor.AdicionarProfessorCompleto(Nome, Diciplina, Idade, Salario, Email, CargaHorariaSemanal);
+                        ProfessorAdicionado = Professor.AdicionarProfessorCompleto(Nome, Diciplina, Idade, Salario, Email, CargaHorariaSemanal,listaProfessor);
                         if (ProfessorAdicionado)
                         {
                             Console.WriteLine("Professor adicionado com sucesso!");
+                            Email = null;
+                            CargaHorariaSemanal = 0;
                             Console.WriteLine();
                         }
                         else
                         {
-                            Console.WriteLine("erro ao adicionar o professor");
+                            Console.WriteLine("erro ao adicionar o professor, tente novalmente");
                             Console.WriteLine();
                         }
                         break;

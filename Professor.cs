@@ -37,23 +37,29 @@ namespace SistemaEscolar
             Salario = salario;
         }
 
-        public static bool AdicionarProfessorCompleto(string nome, string diciplina, int idade, double salario, string email, int cargaHorariaSemanal)
+        public static bool AdicionarProfessorCompleto(string nome, string diciplina, int idade, double salario, string email, int cargaHorariaSemanal, List<Professor> professor)
         {
-            List<Professor> listaProfessor = new List<Professor>();
-            if (email != null && cargaHorariaSemanal > 0) 
+            if (nome != " " && salario != 0 && diciplina == " " && idade != 0)
             {
-                Professor novoProfessor = new Professor(nome, diciplina, idade, salario, email, cargaHorariaSemanal);
-                listaProfessor.Add(novoProfessor);
+                if (email != null && cargaHorariaSemanal > 0)
+                {
+                    Professor novoProfessor = new Professor(nome, diciplina, idade, salario, email, cargaHorariaSemanal);
+                    professor.Add(novoProfessor);
 
-                return true;
+                    return true;
+                }
+
+                else
+                {
+                    Professor novoProfessor = new Professor(nome, diciplina, idade, salario);
+                    professor.Add(novoProfessor);
+
+                    return true;
+                }
             }
-
             else
             {
-                Professor novoProfessor = new Professor(nome, diciplina, idade, salario);
-                listaProfessor.Add(novoProfessor);
-
-                return true;
+                return false;
             }
         }
 
