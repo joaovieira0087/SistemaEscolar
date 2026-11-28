@@ -18,6 +18,7 @@ namespace SistemaEscolar
         public string Email { get; set; }
         public int CargaHorariaSemanal { get; set; }
         public double Salario { get; private set; }
+        public DateTime RegistroProfessor { get; set; }
 
         public Professor(string nome, string diciplina, int idade, double salario, string email, int cargasemanal)
         {
@@ -27,6 +28,7 @@ namespace SistemaEscolar
             Email = email;
             CargaHorariaSemanal = cargasemanal;
             Salario = salario;
+            //RegistroProfessor = registroProfessor;
         }
 
         public Professor(string nome, string diciplina, int idade, double salario)
@@ -35,6 +37,7 @@ namespace SistemaEscolar
             Diciplina = diciplina;
             Idade = idade;
             Salario = salario;
+            //RegistroProfessor = registroProfessor;
         }
 
         public static bool AdicionarProfessorCompleto(string nome, string diciplina, int idade, double salario, string email, int cargaHorariaSemanal, List<Professor> professor)
@@ -46,10 +49,7 @@ namespace SistemaEscolar
                     RegrasBasicas regrasBasicas = new RegrasBasicas();
                     Professor novoProfessor = new Professor(nome, diciplina, idade, salario, email, cargaHorariaSemanal);
                     professor.Add(novoProfessor);
-                    DateTime horario = regrasBasicas.Registro(DateTime.Now);
-                    Console.WriteLine(horario);
-                    
-
+                    novoProfessor.RegistroProfessor = regrasBasicas.RegistroCadastro();
                     return true;
                 }
 
@@ -78,7 +78,7 @@ namespace SistemaEscolar
             return false;
         }
 
-        public static bool EditarProfessor(List<Professor> professors, int op)
+        public static bool EditarProfessor(List<Professor> professors, int op, DateTime edicaoprofessor)
         {
             int opcao = op - 1;
             if (opcao >= 0 && opcao < professors.Count)
@@ -130,7 +130,7 @@ namespace SistemaEscolar
             return false;
         }
 
-        public static bool EditarProfessorCampo(List<Professor> professors, int op)
+        public static bool EditarProfessorCampo(List<Professor> professors, int op, DateTime registroprofessor)
         {
             
             int opcao = op - 1;
@@ -161,7 +161,10 @@ namespace SistemaEscolar
                     $" {"Idade:" + prof.Idade}" +
                     $" {"Salario:" + prof.Salario.ToString("F2", CultureInfo.InvariantCulture)}" +
                     $" {"Carga-Hora:" + prof.CargaHorariaSemanal}" +
-                    $" {"Email:" + prof.Email}"
+                    $" {"\n"}" +
+                    $" {"Email:" + prof.Email}" +
+                    $" {"Registro: " + prof.RegistroProfessor.ToLongDateString()}"
+                    //$" {"Horario: " + prof.RegistroProfessor.ToLongTimeString()}"
                     );
             }
         }

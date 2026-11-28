@@ -20,6 +20,7 @@ namespace SistemaEscolar
             int Idade = 0;
             double Salario = 0.0;
             string Email = null;
+            DateTime RegistroProfessor = DateTime.Now;
 
 
             while (op != 5)
@@ -147,7 +148,7 @@ namespace SistemaEscolar
                             Console.Write("Escolha o Professor que sera editado: ");
                             if (int.TryParse(Console.ReadLine(), out op))
                             {
-                                EditadoComSucesso = Professor.EditarProfessor(listaProfessor, op);
+                                EditadoComSucesso = Professor.EditarProfessor(listaProfessor, op, RegistroProfessor = DateTime.Now);
 
                                 if (EditadoComSucesso)
                                 {
@@ -182,7 +183,7 @@ namespace SistemaEscolar
                             Console.Write("Escolha o Professor que sera editado: ");
                             if (int.TryParse(Console.ReadLine(), out op))
                             {
-                                EditadoComSucesso = Professor.  EditarProfessorCampo(listaProfessor, op);
+                                EditadoComSucesso = Professor.EditarProfessorCampo(listaProfessor, op, RegistroProfessor = DateTime.Now);
 
                                 if (EditadoComSucesso)
                                 {

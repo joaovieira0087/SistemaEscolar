@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Security.Cryptography.Xml;
 using System.Text;
 using System.Threading.Tasks;
 
@@ -29,9 +30,11 @@ namespace SistemaEscolar
                 contador = 1;
             }
 
-            public DateTime Registro(DateTime registro)
+            public DateTime RegistroCadastro()
             {
-                return registro;
+               DateTime Registro = DateTime.Now;
+
+               return Registro;
             }
         }
     }
