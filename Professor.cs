@@ -43,8 +43,12 @@ namespace SistemaEscolar
             {
                 if (email != null && cargaHorariaSemanal > 0)
                 {
+                    RegrasBasicas regrasBasicas = new RegrasBasicas();
                     Professor novoProfessor = new Professor(nome, diciplina, idade, salario, email, cargaHorariaSemanal);
                     professor.Add(novoProfessor);
+                    DateTime horario = regrasBasicas.Registro(DateTime.Now);
+                    Console.WriteLine(horario);
+                    
 
                     return true;
                 }
